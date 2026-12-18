@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星渡 AI 工作室 | 渡舟 AI 创作助手</title>
+<meta name="description" content="星渡 AI 工作室 —— 专注 AI 对话、写作与资料整理工具的独立工作室。旗下项目：渡舟 AI 创作助手。">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1326'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%2363e6d2'%3E星%3C/text%3E%3C/svg%3E">
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #070d1a;
+    color: #e8eefc;
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    overflow: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 92%; max-width: 1120px; margin: 0 auto; }
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: #070d1aee;
+    border-bottom: 1px solid #ffffff14;
+  }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    background: #63e6d2; color: #07101f; font-weight: 900; font-size: 18px;
+    box-shadow: 0 0 24px #63e6d244;
+  }
+  .links { display: none; gap: 26px; font-size: 14px; color: #8b9bb9; }
+  .links a:hover { color: #e8eefc; }
+  .nobtn {
+    display: block; width: 40px; height: 40px;
+    border: 1px solid #24304c; border-radius: 10px;
+    background: #ffffff05; color: #e8eefc; font-size: 18px;
+  }
+  .menu {
+    display: none; position: fixed; top: 64px; left: 4%; right: 4%; z-index: 60;
+    background: #0e1730f8; border: 1px solid #24304c; border-radius: 16px; padding: 14px;
+  }
+  .menu.open { display: flex; flex-direction: column; gap: 4px; }
+  .menu a { padding: 12px 10px; border-radius: 10px; }
+  .menu a:hover { background: #ffffff0a; }
+  main { padding-top: 90px; }
+  .hero { padding: 44px 0 40px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 36px; align-items: center; }
+  .hero-copy { flex: 1 1 420px; min-width: 260px; }
+  .hero-panel { flex: 1 1 360px; min-width: 260px; }
+  .ayebrow {
+    display: inline-block; padding: 6px 14px; border: 1px solid #63e6d244;
+    border-radius: 999px; color: #63e6d2; background: #63e6d20d;
+    font-size: 12px; letter-spacing: .08em; margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -.02em; }
+  .grad { color: #63e6d2; }
+  .lead { max-width: 640px; color: #8b9bb9; font-size: clamp(15px, 2vw, 18px); margin: 0 0 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .b1, .b2 {
+    display: inline-block; padding: 13px 22px; border-radius: 12px;
+    font-weight: 600; font-size: 15px;
+  }
+  .b1 { background: #63e6d2; color: #06101f; box-shadow: 0 8px 30px #63e6d233; }
+  .b2 { border: 1px solid #24304c; background: #ffffff05; color: #e8eefc; }
+  .b1:hover, .b2:hover { transform: translateY(-1px); }
+  .panel {
+    background: #0f1930f2; border: 1px solid #24304c; border-radius: 22px;
+    padding: 20px; box-shadow: 0 24px 70px #00000055;
+  }
+  .p-top {
+    display: flex; align-items: center; gap: 8px; padding-bottom: 14px;
+    border-bottom: 1px solid #ffffff10; color: #8b9bb9; font-size: 12px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #63e6d2; box-shadow: 0 0 10px #63e6d2; }
+  .chat { display: flex; flex-direction: column; gap: 12px; min-height: 230px; padding: 16px 0; }
+  .msg {
+    max-width: 86%; padding: 12px 14px; border-radius: 14px;
+    font-size: 14px; line-height: 1.65;
+    animation: rise .4s ease both;
+  }
+  .msg.ai { align-self: flex-start; background: #182545; border: 1px solid #ffffff0d; }
+  .msg.me { align-self: flex-end; background: #2a4a92; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #ffffff0d; }
+  .chip {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid #24304c;
+    background: #ffffff05; color: #8b9bb9; font-size: 12px; cursor: pointer;
+  }
+  .chip:hover { color: #e8eefc; border-color: #63e6d255; }
+  .reply-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; font-size: 11px; color: #7585a3; gap: 10px;
+  }
+  .ask {
+    background: #ffffff05; border: 1px solid #24304c; color: #e8eefc;
+    border-radius: 9px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+  }
+  section { padding: 64px 0; }
+  .sec-k { color: #63e6d2; font-size: 12px; letter-spacing: .16em; margin-bottom: 10px; }
+  h2 { font-size: clamp(25px, 4vw, 40px); line-height: 1.25; margin: 0 0 14px; letter-spacing: -.01em; }
+  .sub { color: #8b9bb9; max-width: 660px; margin: 0 0 30px; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; }
+  .card {
+    flex: 1 1 300px; min-width: 260px;
+    background: #111a32cc; border: 1px solid #24304c; border-radius: 18px; padding: 24px;
+  }
+  .studio-name { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #ffd479; margin-bottom: 8px; }
+  .kv { display: flex; flex-wrap: wrap; margin-top: 16px; font-size: 14px; }
+  .kv .k { flex: 0 0 90px; color: #8b9bb9; padding: 4px 0; }
+  .kv .v { flex: 1 1 180px; padding: 4px 0; }
+  .feat {
+    flex: 1 1 280px; min-width: 250px;
+    background: #111a32cc; border: 1px solid #24304c; border-radius: 16px; padding: 22px;
+    transition: transform .2s, border-color .2s;
+  }
+  .feat:hover { transform: translateY(-3px); border-color: #63e6d244; }
+  .ficon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: #63e6d214; color: #63e6d2; font-size: 19px; margin-bottom: 14px;
+  }
+  .feat h3 { margin: 0 0 8px; font-size: 17px; }
+  .feat p { margin: 0; color: #8b9bb9; font-size: 14px; }
+  .step {
+    flex: 1 1 250px; min-width: 230px;
+    background: #111a32cc; border: 1px solid #24304c; border-radius: 14px; padding: 20px;
+  }
+  .step.now { border-color: #63e6d255; }
+  .step .no { color: #63e6d2; font-size: 12px; letter-spacing: .1em; }
+  .step h3 { margin: 8px 0 6px; font-size: 16px; }
+  .step p { margin: 0; color: #8b9bb9; font-size: 13.5px; }
+  .note {
+    margin-top: 24px; padding: 18px 20px; border-radius: 14px;
+    border: 1px solid #ffd47944; background: #ffd4790a; color: #f5e4b8; font-size: 13.5px;
+  }
+  footer { border-top: 1px solid #ffffff10; padding: 30px 0 44px; color: #8b9bb9; font-size: 13px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top" aria-label="星渡 AI 工作室 首页">
+        <span class="mark">星</span>
+        <span>星渡 AI 工作室</span>
+      </a>
+      <div class="links">
+        <a href="#about">工作室</a>
+        <a href="#project">渡舟 AI</a>
+        <a href="#road">路线</a>
+        <a href="#end">说明</a>
+      </div>
+      <button class="nobtn" type="button" id="menubtn" aria-label="打开菜单">☰</button>
+    </nav>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="#about">工作室</a>
+  <a href="#project">渡舟 AI</a>
+  <a href="#road">路线</a>
+  <a href="#end">说明</a>
+</div>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-row">
+        <div class="hero-copy">
+          <div class="ayebrow">INDEPENDENT AI STUDIO · 独立 AI 工作室</div>
+          <h1>让想法更快<br><span class="grad">抵达可用的 AI</span></h1>
+          <p class="lead">星渡 AI 工作室是一个专注轻量 AI 工具与内容伙伴的独立工作室。我们正在打造「渡舟」—— 一款面向中文创作的 AI 对话与写作助手，让沟通、整理与表达都更轻一点。</p>
+          <div class="btns">
+            <a class="b1" href="#project">看看渡舟 AI →</a>
+            <a class="b2" href="#about">认识工作室</a>
+          </div>
+        </div>
+        <div class="panel hero-panel" aria-label="渡舟 AI 对话演示">
+          <div class="p-top"><span class="dot"></span> 渡舟 AI · 场景演示（静态演示）</div>
+          <div class="chat" id="chat">
+            <div class="msg me">帮我把这段活动介绍，改成适合发小红书的文案。</div>
+            <div class="msg ai">当然。我先抓住三个重点：<br>① 一句话讲清楚活动价值；<br>② 用场景代替形容词；<br>③ 结尾留一个自然的互动问题。</div>
+          </div>
+          <div class="chips">
+            <button class="chip" type="button" id="chip1">整理会议记录</button>
+            <button class="chip" type="button" id="chip2">写开场文案</button>
+            <button class="chip" type="button" id="chip3">解释一个概念</button>
+          </div>
+          <div class="reply-bar">
+            <span>演示用 · 本页为静态展示，不接真实 AI 模型</span>
+            <button class="ask" type="button" id="replay">重新播放</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="reveal">
+        <div class="sec-k">ABOUT THE STUDIO · 关于工作室</div>
+        <h2>星渡 AI 工作室</h2>
+        <p class="sub">一个小小的、认真做事的 AI 工作室。我们相信好工具不必复杂：先把一个真实问题解决干净，再谈更多。</p>
+      </div>
+      <div class="row">
+        <div class="card reveal">
+          <div class="studio-name">星渡 AI 工作室</div>
+          <p style="color:#8b9bb9;margin:0">以工作室形式开展 AI 应用探索与内容实践，关注中文场景下的对话、写作、学习与信息整理。项目从真实的小需求出发，做轻量、可信、马上能用的产品。</p>
+          <div class="kv">
+            <div class="k">成立时间</div><div class="v">2026 年</div>
+            <div class="k">主体类型</div><div class="v">个人工作室（以工作室 / 品牌形式开展业务）</div>
+            <div class="k">关注方向</div><div class="v">AI 对话体 · 写作辅助 · 个人效率</div>
+            <div class="k">当前项目</div><div class="v">渡舟 · AI 创作助手（内测准备中）</div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin:0 0 12px;font-size:17px">我们怎么做事</h3>
+          <p style="color:#8b9bb9;margin:0 0 12px;font-size:14px"><b style="color:#e8eefc">一、从用得上开始。</b>不堆功能，先把一个问题讲到清楚、做到顺手。</p>
+          <p style="color:#8b9bb9;margin:0 0 12px;font-size:14px"><b style="color:#e8eefc">二、尊重使用者。</b>人决定方向，AI 负责加速。不夸大能力，不把机器的话包装成答案。</p>
+          <p style="color:#8b9bb9;margin:0;font-size:14px"><b style="color:#e8eefc">三、保持透明。</b>清楚说明作品当前阶段、能力边界与数据去向。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="reveal">
+        <div class="sec-k">PROJECT · 旗下项目</div>
+        <h2>渡舟 · AI 创作助手</h2>
+        <p class="sub">渡舟是星渡 AI 工作室的首个 AI 应用项目：一款面向中文用户的 AI 对话与创作助手，现处于原型打磨阶段。</p>
+      </div>
+      <div class="row">
+        <div class="feat reveal"><div class="ficon">💬</div><h3>灵感对话</h3><p>把零散的想法聊成清楚的思路，适合开发灵感、搭结构、做决定。</p></div>
+        <div class="feat reveal"><div class="ficon">✎</div><h3>中文创作</h3><p>标题、小红书文案、短视频脚本、公众号初稿，多风格改写与润色。</p></div>
+        <div class="feat reveal"><div class="ficon">⌕</div><h3>资料归纳</h3><p>长文摘要、要点提炼、会议记录整理与待办清单，信息一眼看懂。</p></div>
+        <div class="feat reveal"><div class="ficon">◯</div><h3>提示词工坊</h3><p>把好的提问方式变成可复用的模板，降低使用门槛，让结果更稳定。</p></div>
+        <div class="feat reveal"><div class="ficon">✂</div><h3>学习问答</h3><p>把复杂概念拆成小台阶，保留例子和追问，适合自学与备课。</p></div>
+        <div class="feat reveal"><div class="ficon">◇</div><h3>清楚边界</h3><p>不替代判断，不代做决定；只是把重复和费力的部分变轻。</p></div>
+      </div>
+      <div class="note reveal">项目状态说明：渡舟目前为演示与内测准备阶段，本页是星渡 AI 工作室的静态项目展示，并非已上线的完整 AI 服务。页面上的对话为固定的演示内容，不会向任何模型发送你的输入。</div>
+    </section>
+
+    <section id="road">
+      <div class="reveal">
+        <div class="sec-k">ROADMAP · 路线</div>
+        <h2>从一张想法，到一只顺手的工具</h2>
+        <p class="sub">慢慢来，但每一步都留下能用的东西。</p>
+      </div>
+      <div class="row">
+        <div class="step now reveal"><div class="no">阶段 01 · 当前</div><h3>原型与场景打磨</h3><p>梳理高频使用场景，把对话、改写、归纳这三件事做顺。</p></div>
+        <div class="step reveal"><div class="no">阶段 02 · 准备中</div><h3>小范围内测</h3><p>邀请用户试用，收集真实反馈，修正提示词与体验细节。</p></div>
+        <div class="step reveal"><div class="no">阶段 03 · 之后</div><h3>公开测试版</h3><p>面向更多中文用户开放，支持更多创作场景与自定义偏好。</p></div>
+      </div>
+    </section>
+
+    <section id="end" style="padding-bottom:20px">
+      <div class="card reveal" style="text-align:center;padding:36px 24px">
+        <div class="sec-k">星渡 AI 工作室</div>
+        <h2 style="margin-bottom:12px">把想法，摆渡到对岸</h2>
+        <p style="color:#8b9bb9;margin:0 auto;max-width:560px">感谢你的来访。如果你在某个平台看到「星渡 AI 工作室」，那就是我们 —— 一个正在认真开始的小工作室。</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year">2026</span> 星渡 AI 工作室 · 想法，认真抵达</div>
+    <div>本页为静态展示 · 无统计代码 · 不收集访客信息</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menu = document.getElementById("menu");
+  var btn = document.getElementById("menubtn");
+  if (btn) {
+    btn.onclick = function(){
+      menu.className = (menu.className === "menu open") ? "menu" : "menu open";
+    };
+  }
+  menu.onclick = function(){
+    menu.className = "menu";
+  };
+
+  var chat = document.getElementById("chat");
+  var demo = '<div class="msg me">帮我把这段活动介绍，改成适合发小红书的文案。</div>'
+    + '<div class="msg ai">当然。我先抓住三个重点：<br>① 一句话讲清楚活动价值；<br>② 用场景代替形容词；<br>③ 结尾留一个自然的互动问题。</div>';
+  var reply1 = '<div class="msg me">把这份会议记录整理成 3 条要点和待办清单。</div>'
+    + '<div class="msg ai">可以。我会先抽出议题，再列 3 条结论和待办清单，并保留每件事后面的人名与时间。把记录发我吧 —— 演示里你可以想象一下这个结果。</div>';
+  var reply2 = '<div class="msg me">帮我写一段产品主页的开场文案，风格干净、不夸张。</div>'
+    + '<div class="msg ai">给你一版干净的：<br>「有些事，不用更用力，只要换一种说法。」<br>渡舟，把你想表达的重点整理清楚，再把文案写到你想要的分寸。</div>';
+  var reply3 = '<div class="msg me">用 150 字给新手解释什么是「提示词」。</div>'
+    + '<div class="msg ai">提示词，就是你写给 AI 的那张「工单」：说明背景、目标、格式和边界。写得越清楚，结果越接近你要的样子。</div>';
+
+  function setChat(h){ chat.innerHTML = h; }
+  document.getElementById("chip1").onclick = function(){ setChat(reply1); };
+  document.getElementById("chip2").onclick = function(){ setChat(reply2); };
+  document.getElementById("chip3").onclick = function(){ setChat(reply3); };
+  document.getElementById("replay").onclick = function(){ setChat(demo); };
+})();
+</script>
+</body>
+</html>
