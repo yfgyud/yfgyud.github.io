@@ -16,7 +16,7 @@
     font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
     line-height: 1.7;
     font-size: 16px;
-    overflow: hidden;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
   .wrap { width: 92%; max-width: 1120px; margin: 0 auto; }
@@ -159,7 +159,9 @@
       <div class="links">
         <a href="#about">工作室</a>
         <a href="#project">渡舟 AI</a>
+        <a href="#scenes">场景</a>
         <a href="#road">路线</a>
+        <a href="#faq">问答</a>
         <a href="#end">说明</a>
       </div>
       <button class="nobtn" type="button" id="menubtn" aria-label="打开菜单">☰</button>
@@ -169,7 +171,9 @@
 <div class="menu" id="menu">
   <a href="#about">工作室</a>
   <a href="#project">渡舟 AI</a>
+  <a href="#scenes">使用场景</a>
   <a href="#road">路线</a>
+  <a href="#faq">常见问答</a>
   <a href="#end">说明</a>
 </div>
 
@@ -248,6 +252,34 @@
       <div class="note reveal">项目状态说明：渡舟目前为演示与内测准备阶段，本页是星渡 AI 工作室的静态项目展示，并非已上线的完整 AI 服务。页面上的对话为固定的演示内容，不会向任何模型发送你的输入。</div>
     </section>
 
+    <section id="scenes">
+      <div class="reveal">
+        <div class="sec-k">使用场景</div>
+        <h2>真实的小事，交给渡舟搭把手</h2>
+        <p class="sub">它不是另一个只会聊天的机器人，而是把这几个常见而又费神的小任务，做得更顺一点。</p>
+      </div>
+      <div class="row">
+        <div class="card reveal">
+          <div class="sec-k">场景 01 · 写</div>
+          <h3 style="margin:0 0 8px;font-size:17px">一条想了半天没发出去的朋友圈</h3>
+          <p style="color:#8b9bb9;margin:0 0 12px;font-size:14px">把想说的碎话丢给渡舟，它先理清重点，再给出两三个不同语气的版本。你只需要挑一个合意的。</p>
+          <p style="color:#63e6d2;margin:0;font-size:13px">适合：活动预热、新书读书笔记、作品分享</p>
+        </div>
+        <div class="card reveal">
+          <div class="sec-k">场景 02 · 理</div>
+          <h3 style="margin:0 0 8px;font-size:17px">一段看不完的长资料</h3>
+          <p style="color:#8b9bb9;margin:0 0 12px;font-size:14px">先出三句话总结，再列关键要点与还没看懂的词。先看懂，再决定要不要细读。</p>
+          <p style="color:#63e6d2;margin:0;font-size:13px">适合：长文章、会议记录、学习材料</p>
+        </div>
+        <div class="card reveal">
+          <div class="sec-k">场景 03 · 学</div>
+          <h3 style="margin:0 0 8px;font-size:17px">一个绕来绕去也没听懂的概念</h3>
+          <p style="color:#8b9bb9;margin:0 0 12px;font-size:14px">让渡舟把它拆成台阶：先一句人话解释，再给个例子，最后用一个小问题帮你确认真的懂了。</p>
+          <p style="color:#63e6d2;margin:0;font-size:13px">适合：自学、写随笔、入门新领域</p>
+        </div>
+      </div>
+    </section>
+
     <section id="road">
       <div class="reveal">
         <div class="sec-k">路线图</div>
@@ -258,6 +290,32 @@
         <div class="step now reveal"><div class="no">阶段 01 · 当前</div><h3>原型与场景打磨</h3><p>梳理高频使用场景，把对话、改写、归纳这三件事做顺。</p></div>
         <div class="step reveal"><div class="no">阶段 02 · 准备中</div><h3>小范围内测</h3><p>邀请用户试用，收集真实反馈，修正提示词与体验细节。</p></div>
         <div class="step reveal"><div class="no">阶段 03 · 之后</div><h3>公开测试版</h3><p>面向更多中文用户开放，支持更多创作场景与自定义偏好。</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="reveal">
+        <div class="sec-k">常见问答</div>
+        <h2>你可能想知道的几件事</h2>
+        <p class="sub">不绕弯子，把能说的、现在还不能说的都说清楚。</p>
+      </div>
+      <div class="row">
+        <div class="card reveal">
+          <h3 style="margin:0 0 8px;font-size:16px">渡舟现在能免费用吗？</h3>
+          <p style="color:#8b9bb9;margin:0;font-size:14px">还没上线，暂时不能。现在公开的是项目展示页，不是成品服务；正在准备内测，进度会先写在这页上。</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin:0 0 8px;font-size:16px">页面上的对话是真的吗？</h3>
+          <p style="color:#8b9bb9;margin:0;font-size:14px">是写定的演示内容，没有接真实模型。点一下场景按钮，它会换一段写好的示例回答。</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin:0 0 8px;font-size:16px">星渡 AI 工作室是公司吗？</h3>
+          <p style="color:#8b9bb9;margin:0;font-size:14px">不是公司，是以工作室 / 品牌形式开展业务的个人工作室。小，但会对自己的作品负责。</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin:0 0 8px;font-size:16px">这个页面会自动收集我的信息吗？</h3>
+          <p style="color:#8b9bb9;margin:0;font-size:14px">不会。本页是单文件静态展示，没有统计代码，也不会把你输入的东西发送出去。</p>
+        </div>
       </div>
     </section>
 
